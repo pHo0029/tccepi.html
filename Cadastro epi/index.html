@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de EPI</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+   <div class="layout">
+
+    
+    <aside class="sidebar">
+        <h2 class="logo">ControlSafe</h2>
+        <ul>
+            <li>Dashboard</li>
+            <li>Gestão de Usuários</li>
+            <li class="active">Cadastro de EPIs</li>
+            <li>Estoque</li>
+            <li>Solicitações de EPI</li>
+            <li>Treinamentos</li>
+            <li>Registrar Entrega</li>
+            <li>Registrar Devolução</li>
+            <li>Desativar Usuário</li>
+        </ul>
+    </aside>
+
+    <main class="content">
+
+        <h1>Cadastro de Novos Equipamentos de Proteção Individual (EPI)</h1>
+        <p class="subtitle">Preencha os dados completos para incluir um novo item ao estoque.</p>
+
+        <section class="card">
+
+            <form id="epiForm" class="grid">
+
+                <div class="column">
+                    <h3 class="section-title">Identificação e Uso</h3>
+
+                    <label>Nome do Equipamento <span class="required">*</span></label>
+                    <input type="text" placeholder="Ex: Capacete de Segurança, Luva de Raspa" required>
+
+                    <label>Nome do Fabricante <span class="required">*</span></label>
+                    <input type="text" placeholder="Ex: 3M, Vonder, EPI Sul" required>
+
+                    <label>Tamanho <span class="required">*</span></label>
+                    <select required>
+                        <option value="">Selecione o tamanho</option>
+                        <option>PP</option>
+                        <option>P</option>
+                        <option>M</option>
+                        <option>G</option>
+                        <option>GG</option>
+                    </select>
+
+                    <label>Validade do Equipamento <span class="required">*</span></label>
+                    <input type="date" required>
+                    <small>Importante para alertas de vencimento</small>
+
+                    <label>Nº CA (Certificado de Aprovação) <span class="required">*</span></label>
+                    <input type="text" placeholder="Ex: 12345" required>
+                </div>
+
+                <div class="column">
+                    <h3 class="section-title">Estoque e Detalhes</h3>
+
+                    <label>Quantidade em Estoque <span class="required">*</span></label>
+                    <input type="number" placeholder="Ex: 50" required>
+                    <small>Define o estoque inicial do equipamento</small>
+
+                    <label>Descrição / Detalhes adicionais</label>
+                    <textarea placeholder="Adicione informações complementares sobre o equipamento, como características especiais, recomendações de uso, etc."></textarea>
+                </div>
+
+                <div class="actions">
+                    <button type="reset" class="btn-cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary">Cadastrar EPI</button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+</div>
+
+<script>
+document.getElementById("epiForm").addEventListener("submit", function(e) {
+    if (!this.checkValidity()) {
+        e.preventDefault();
+        alert("Preencha todos os campos obrigatórios.");
+    }
+});
+</script>
+    
+</body>
+</html>
